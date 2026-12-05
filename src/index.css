@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for workspace panes */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Markdown prose formatting inside chat messages */
+.jarvis-prose p {
+  margin-bottom: 0.65rem;
+  line-height: 1.65;
+}
+
+.jarvis-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.jarvis-prose ul,
+.jarvis-prose ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+  space-y: 0.25rem;
+}
+
+.jarvis-prose ul {
+  list-style-type: disc;
+}
+
+.jarvis-prose ol {
+  list-style-type: decimal;
+}
+
+.jarvis-prose li {
+  margin-bottom: 0.25rem;
+  line-height: 1.6;
+}
+
+.jarvis-prose pre {
+  margin: 0.75rem 0;
+  padding: 0.875rem 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  background: rgba(15, 23, 42, 0.92);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.jarvis-prose :not(pre) > code {
+  font-size: 0.85em;
+  padding: 0.125rem 0.35rem;
+  border-radius: 0.25rem;
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.jarvis-prose a {
+  color: #0284c7;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .jarvis-prose a {
+  color: #38bdf8;
+}
+
+.jarvis-prose h1,
+.jarvis-prose h2,
+.jarvis-prose h3 {
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

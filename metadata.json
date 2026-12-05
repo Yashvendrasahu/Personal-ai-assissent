@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS Personal Assistant",
+  "description": "Intelligent personal AI assistant with voice interaction, multi-step task execution, persistent memory, document intelligence, and Google Workspace integration.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
